@@ -20,7 +20,7 @@ makedepends="
 subpackages="$pkgname-dev" # $pkgname-dbg might be pulling in vulkan validation layers...
 _git_rev=0
 source="${pkgname}-${pkgver}-r${_git_rev}.tar.gz::https://github.com/qnx-ports/VulkanSceneGraph/archive/refs/tags/qnx-v${pkgver}-r${_git_rev}.tar.gz"
-builddir="${srcdir}/VulkanSceneGraph-qnx-${_pkgver}-r${_git_rev}"
+builddir="${srcdir}/VulkanSceneGraph-qnx-v${_pkgver}-r${_git_rev}"
 
 options="!check" # This project is tested manually with vsg-examples https://github.com/vsg-dev/vsgExamples
 
