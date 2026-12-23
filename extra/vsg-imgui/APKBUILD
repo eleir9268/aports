@@ -1,0 +1,36 @@
+# Maintainer: Ethan Leir <eleir@qnx.com>
+pkgname=vsg-imgui
+pkgver=0.8.0
+pkgrel=0
+pkgdesc="vsgImGui - ImGui VulkanSceneGraph integration"
+url="https://vsg-dev.github.io/vsg-dev.io/"
+arch="all"
+license="MIT"
+depends="vsg"
+depends_dev="libc++-dev vsg-dev"
+makedepends="
+    $depends_dev
+    cmake
+    ninja
+    "
+subpackages="$pkgname-dev"
+source="${pkgname}-${pkgver}.tar.gz::https://github.com/vsg-dev/vsgImGui/archive/refs/tags/v${pkgver}.tar.gz"
+builddir="${srcdir}/vsgImGui-v${pkgver}"
+
+options="!check" # This project is tested manually with vsg-examples https://github.com/vsg-dev/vsgExamples
+
+build() {
+    cmake -B build -G Ninja \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/usr \
+        -DBUILD_SHARED_LIBS=ON
+    cmake --build build
+}
+
+package() {
+    DESTDIR="$pkgdir" cmake --install build
+}
+
+sha512sums="
+ae4c38696fb98bee5a46441f48d8e7d3a29c38ec0b47d75ddc76c6379332b1602b185e3a2a698beba031f0a42ae69ac6b72b98689357087ba07e6737bf13a008  vsg-imgui-0.8.0.tar.gz
+"
