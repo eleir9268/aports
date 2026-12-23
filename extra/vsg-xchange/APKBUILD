@@ -1,0 +1,37 @@
+# Maintainer: Ethan Leir <eleir@qnx.com>
+pkgname=vsg-xchange
+pkgver=1.1.14
+pkgrel=0
+pkgdesc="VulkanSceneGraph - Vulkan & C++17 based Scene Graph Project"
+url="https://vsg-dev.github.io/vsg-dev.io/"
+arch="all"
+license="MIT"
+depends="libc++ osg2vsg meshoptimizer vsg qnx-vulkan"
+depends_dev="libc++-dev osg2vsg-dev meshoptimizer-dev vsg-dev"
+makedepends="
+    $depends_dev
+    cmake
+    ninja
+    vulkan-headers
+    "
+subpackages="$pkgname-dev"
+source="${pkgname}-${pkgver}.tar.gz::https://github.com/vsg-dev/vsgXchange/archive/refs/tags/v${pkgver}.tar.gz"
+builddir="${srcdir}/vsgXchange-v${pkgver}"
+
+options="!check" # This project is tested manually with vsg-examples https://github.com/vsg-dev/vsgExamples
+
+build() {
+    cmake -B build -G Ninja \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/usr \
+        -DBUILD_SHARED_LIBS=ON
+    cmake --build build
+}
+
+package() {
+    DESTDIR="$pkgdir" cmake --install build
+}
+
+sha512sums="
+12f424a28979d80d35a5972e62d8ee94ae3b990372b8cb89ebdecd7ab6a2103baba0ae6490b77cd3d75d251b851da6058e7efe4c274d16dcf59fbe04f6bd82d9  vsg-1.1.16-r0.tar.gz
+"
