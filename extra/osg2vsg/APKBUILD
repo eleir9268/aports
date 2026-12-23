@@ -17,7 +17,7 @@ makedepends="
     "
 subpackages="$pkgname-dev"
 source="${pkgname}-${pkgver}.tar.gz::https://github.com/vsg-dev/osg2vsg/archive/refs/tags/v${pkgver}.tar.gz"
-builddir="${srcdir}/osg2vsg-v${pkgver}"
+builddir="${srcdir}/osg2vsg-${pkgver}"
 
 options="!check" # This project is tested manually with vsg-examples https://github.com/vsg-dev/vsgExamples
 
