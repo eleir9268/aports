@@ -6,7 +6,7 @@ pkgver=4.3.2
 pkgrel=0
 pkgdesc="KTX (Khronos Texture) tools and libraries"
 url="https://github.com/KhronosGroup/KTX-Software"
-arch="all !s390x"
+arch="all"
 license="Apache-2.0"
 depends="$pkgname-libs fmt qnx-opencl sdl2-compat qnx-vulkan zstd"
 depends_dev="$pkgname-libs"
@@ -22,12 +22,12 @@ makedepends="
     zstd-dev
     "
 subpackages="$pkgname-dev $pkgname-libs"
-source="$pkgname-$pkgver.tar.gz::https://github.com/KhronosGroup/KTX-Software/archive/refs/tags/v$pkgver.tar.gz
+_git_rev=0
+source="$pkgname-$pkgver-r$_git_rev.tar.gz::https://github.com/qnx-ports/KTX-Software/archive/refs/tags/qnx-v$pkgver-r$_git_rev.tar.gz
     ktx_override_version.patch
-    include.patch
     fmt.cmake
 "
-builddir="$srcdir/KTX-Software-$pkgver"
+builddir="$srcdir/KTX-Software-qnx-v$pkgver-r$_git_rev"
 
 prepare() {
     default_prepare
@@ -35,6 +35,8 @@ prepare() {
 }
 
 build() {
+    CFLAGS="$CFLAGS -Wno-error=overriding-option" \
+    CXXFLAGS="$CXXFLAGS -Wno-error=overriding-option" \
     cmake -B build -G Ninja \
         -DCMAKE_INSTALL_PREFIX=/usr \
         -DCMAKE_INSTALL_LIBDIR=lib \
@@ -42,8 +44,7 @@ build() {
         -DKTX_VERSION_FULL=v$pkgver \
         -DCMAKE_BUILD_TYPE=Release \
         -DKTX_FEATURE_TESTS=ON \
-        -DCMAKE_PROJECT_INCLUDE="$srcdir"/fmt.cmake \
-        $crossopts
+        -DCMAKE_PROJECT_INCLUDE="$srcdir"/fmt.cmake
     cmake --build build
 }
 
@@ -66,8 +67,7 @@ package() {
 }
 
 sha512sums="
-0077315fe2b4e676e97e3a158c2c6e1f6ba426e14ad23342592cd69be28cfce64c40614e0a84d58a9634877ab334e713b94d4c962132c98bfea308e91bc8a98a  ktx-4.3.2.tar.gz
+e8b108b076f29cf4da4533ae04e015f5438e39db75f2a434fadbf328762948da361ac8566b165bcc23d70099de7ea1e3c9b6b9957138ef4fe4aa29835f535fac  ktx-4.3.2-r0.tar.gz
 db0b317912f24cb7472ed3642f69d850cd73507956a7a9e223cf1e994dd0b41ca26ff2bd7d6946175d908b0218af7f15409788c6de62cd61876d205aca1bac41  ktx_override_version.patch
-16cf77d51f117f3d744873044d7801cc14dbd353a3882889708b75974dc203bd5596c5bcc8b97c42de5ee833f3974a71a1a9891f1c76ddd5559bf3d83bfc5e96  include.patch
 434d073f37a146ddd1ce3a4dbff9e39fbc9d9532212932dd8751154599e1101462e6f62e831474b6b07ecce230506ee144f8c568bd69b35be670fa73fd3e7a9d  fmt.cmake
 "
