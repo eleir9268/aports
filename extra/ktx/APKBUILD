@@ -1,0 +1,68 @@
+# Alpine-Contributor: Alexandre Mutel <alexandre_mutel@live.com>
+# Alpine-Maintainer: Alexandre Mutel <alexandre_mutel@live.com>
+# Maintainer: Ethan Leir <eleir@qnx.com>
+pkgname=ktx
+pkgver=4.3.2
+pkgrel=0
+pkgdesc="KTX (Khronos Texture) tools and libraries"
+url="https://github.com/KhronosGroup/KTX-Software"
+arch="all !s390x"
+license="Apache-2.0"
+depends="$pkgname-libs"
+depends_dev="$pkgname-libs"
+makedepends="
+    bash
+    cmake
+    doxygen
+    fmt-dev
+    mesa-dev
+    opencl-dev
+    samurai
+    sdl2-dev
+    vulkan-headers
+    zstd-dev
+    "
+subpackages="$pkgname-dev $pkgname-libs"
+source="$pkgname-$pkgver.tar.gz::https://github.com/KhronosGroup/KTX-Software/archive/refs/tags/v$pkgver.tar.gz
+    ktx_override_version.patch
+    include.patch
+    fmt.cmake
+"
+builddir="$srcdir/KTX-Software-$pkgver"
+
+prepare() {
+    default_prepare
+    rm -r other_projects/fmt
+}
+
+build() {
+    cmake -B build -G Ninja \
+        -DCMAKE_INSTALL_PREFIX=/usr \
+        -DCMAKE_INSTALL_LIBDIR=lib \
+        -DBUILD_SHARED_LIBS=ON \
+        -DKTX_VERSION_FULL=v$pkgver \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DKTX_FEATURE_TESTS=ON \
+        -DCMAKE_PROJECT_INCLUDE="$srcdir"/fmt.cmake \
+        $crossopts
+    cmake --build build
+}
+
+libs() {
+    pkgdesc="KTX (Khronos Texture) shared library"
+    amove usr/lib/libktx*.so*
+}
+
+check() {
+    cd build
+    case "$CARCH" in
+        # FIXME some tests failing
+        armhf|armv7|loongarch64|ppc64le|x86_64) ctest -E '^toktx-test.cmp-' ;;
+        *) ctest ;;
+    esac
+}
+
+package() {
+    DESTDIR="$pkgdir" cmake --install build
+}
+
