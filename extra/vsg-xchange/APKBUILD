@@ -6,8 +6,8 @@ pkgdesc="VulkanSceneGraph - Vulkan & C++17 based Scene Graph Project"
 url="https://vsg-dev.github.io/vsg-dev.io/"
 arch="all"
 license="MIT"
-depends="libc++ osg2vsg meshoptimizer vsg qnx-vulkan"
-depends_dev="libc++-dev osg2vsg-dev meshoptimizer-dev vsg-dev"
+depends="draco libc++ ktx osg2vsg meshoptimizer vsg qnx-vulkan"
+depends_dev="draco-dev libc++-dev ktx-dev osg2vsg-dev meshoptimizer-dev vsg-dev"
 makedepends="
     $depends_dev
     cmake
