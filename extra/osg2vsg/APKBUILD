@@ -16,8 +16,9 @@ makedepends="
     openscenegraph
     "
 subpackages="$pkgname-dev"
-source="${pkgname}-${pkgver}.tar.gz::https://github.com/vsg-dev/osg2vsg/archive/refs/tags/v${pkgver}.tar.gz"
-builddir="${srcdir}/osg2vsg-${pkgver}"
+_git_rev=0
+source="${pkgname}-${pkgver}-r${_git_rev}.tar.gz::https://github.com/qnx-ports/osg2vsg/archive/refs/tags/qnx-v${pkgver}-r${_git_rev}.tar.gz"
+builddir="${srcdir}/osg2vsg-qnx-v${pkgver}-r${_git_rev}"
 
 options="!check" # This project is tested manually with vsg-examples https://github.com/vsg-dev/vsgExamples
 
@@ -34,5 +35,5 @@ package() {
 }
 
 sha512sums="
-f805444171bf52aa239a2174a3dc297d51f4d5a9104c8c5d59043d7910abbf3e10d2945b813f99988bcdd2e28e146ab023c9fa5d6ceba6483c9cd686bbd68e0e  osg2vsg-0.4.0.tar.gz
+7221b3532e1bd08aa80724098ae931c4aabdc161a4aaeca34c1a9379c12e3c4995f2e2860c4c463dd7112ed0d6296f64b1e139f63580fbfa521c6b39f50adf33  osg2vsg-0.4.0-r0.tar.gz
 "
