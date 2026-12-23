@@ -14,9 +14,11 @@ makedepends="
     cmake
     ninja
     "
-subpackages="$pkgname-demo $pkgname-gltfpack $pkgname-dev"
+subpackages="$pkgname-gltfpack $pkgname-dev"
 source="${pkgname}-${pkgver}.tar.gz::https://github.com/zeux/meshoptimizer/archive/refs/tags/v${_pkgver}.tar.gz"
 builddir="${srcdir}/meshoptimizer-${_pkgver}"
+
+options="!check"
 
 build() {
     cmake -B build -G Ninja \
@@ -24,19 +26,13 @@ build() {
         -DCMAKE_INSTALL_PREFIX=/usr \
         -DBUILD_SHARED_LIBS=ON \
         -DMESHOPT_BUILD_SHARED_LIBS=ON \
-        -DMESHOPT_BUILD_DEMO=ON \
+        -DMESHOPT_BUILD_DEMO=OFF \
         -DMESHOPT_BUILD_GLTFPACK=ON
     cmake --build build
 }
 
 package() {
     DESTDIR="$pkgdir" cmake --install build
-}
-
-demo() {
-    pkgdesc="$pkgdesc (demo)"
-
-    amove usr/bin/demo
 }
 
 gltfpack() {
