@@ -6,7 +6,7 @@ pkgdesc="vsgImGui - ImGui VulkanSceneGraph integration"
 url="https://vsg-dev.github.io/vsg-dev.io/"
 arch="all"
 license="MIT"
-depends="vsg"
+depends="libc++ vsg"
 depends_dev="libc++-dev vsg-dev"
 makedepends="
     $depends_dev
