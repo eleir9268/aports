@@ -6,18 +6,35 @@ pkgdesc="vsgImGui - ImGui VulkanSceneGraph integration"
 url="https://vsg-dev.github.io/vsg-dev.io/"
 arch="all"
 license="MIT"
-depends="libc++ vsg"
+depends="libc++ vsg qnx-screen qnx-vulkan"
 depends_dev="libc++-dev vsg-dev"
 makedepends="
     $depends_dev
     cmake
     ninja
+    qnx-screen-dev
+    qnx-vulkan-dev
     "
 subpackages="$pkgname-dev"
-source="${pkgname}-${pkgver}.tar.gz::https://github.com/vsg-dev/vsgImGui/archive/refs/tags/v${pkgver}.tar.gz"
+
+_imgui_ver=1.92.9
+_implot_ver=1.0
+source="${pkgname}-${pkgver}.tar.gz::https://github.com/vsg-dev/vsgImGui/archive/refs/tags/v${pkgver}.tar.gz
+    imgui-${_imgui_ver}.tar.gz::https://github.com/ocornut/imgui/archive/refs/tags/v${_imgui_ver}.tar.gz
+    implot-${_implot_ver}.tar.gz::https://github.com/epezent/implot/archive/refs/tags/v${_implot_ver}.tar.gz"
+
+_imgui_builddir="${srcdir}/imgui-${_imgui_ver}"
+_implot_builddir="${srcdir}/implot-${_implot_ver}"
 builddir="${srcdir}/vsgImGui-${pkgver}"
 
 options="!check" # This project is tested manually with vsg-examples https://github.com/vsg-dev/vsgExamples
+
+prepare() {
+    default_prepare
+
+    cp -r "${_imgui_builddir}/*" src/imgui
+    cp -r "${_implot_builddir}/*" src/implot
+}
 
 build() {
     cmake -B build -G Ninja \
@@ -33,4 +50,6 @@ package() {
 
 sha512sums="
 ae4c38696fb98bee5a46441f48d8e7d3a29c38ec0b47d75ddc76c6379332b1602b185e3a2a698beba031f0a42ae69ac6b72b98689357087ba07e6737bf13a008  vsg-imgui-0.8.0.tar.gz
+980acd2d5b8047978e1b858d35cf35bd206ca5c96b6223f0e534db5efe5ec4f7475a51f7ff0455a5904a1f852307f5c548e61cc56925f455cc31e1b9849bb6a6  imgui-1.92.9.tar.gz
+cfa6cbf21fe33bbcb41c7808d7cf8dc0be6ab6a951235c661bc37688893be2eca9f9c2b3c699d7a0093b05876f98274cefee2410c7e52d0a9305cdac07ca2e13  implot-1.0.tar.gz
 "
