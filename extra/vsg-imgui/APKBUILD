@@ -13,7 +13,7 @@ makedepends="
     cmake
     ninja
     qnx-screen-dev
-    qnx-vulkan-dev
+    vulkan-headers
     "
 subpackages="$pkgname-dev"
 
