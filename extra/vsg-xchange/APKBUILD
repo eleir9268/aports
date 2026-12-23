@@ -16,7 +16,7 @@ makedepends="
     "
 subpackages="$pkgname-dev"
 source="${pkgname}-${pkgver}.tar.gz::https://github.com/vsg-dev/vsgXchange/archive/refs/tags/v${pkgver}.tar.gz"
-builddir="${srcdir}/vsgXchange-v${pkgver}"
+builddir="${srcdir}/vsgXchange-${pkgver}"
 
 options="!check" # This project is tested manually with vsg-examples https://github.com/vsg-dev/vsgExamples
 
@@ -33,5 +33,5 @@ package() {
 }
 
 sha512sums="
-12f424a28979d80d35a5972e62d8ee94ae3b990372b8cb89ebdecd7ab6a2103baba0ae6490b77cd3d75d251b851da6058e7efe4c274d16dcf59fbe04f6bd82d9  vsg-1.1.16-r0.tar.gz
+d6e145dde904b341e60a808c97a6e57537ae12422222e47f6699511942743cdbeeb1bf40bb0e4fd0470d34176240818eb59a67dbeeb85bc5f231939e7def3701  vsg-xchange-1.1.14.tar.gz
 "
