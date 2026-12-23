@@ -6,14 +6,14 @@ pkgdesc="osg2vsg - OpenSceneGraph to VulkanSceneGraph interoperability"
 url="https://vsg-dev.github.io/vsg-dev.io/"
 arch="all"
 license="MIT"
-depends="libc++ spirv-tools qnx-screen qnx-vulkan"
+depends="libc++ openscenegraph qnx-gles"
 depends_dev="libc++-dev openscenegraph-dev"
 makedepends="
     $depends_dev
     cmake
+    gles-headers
     libc++
     ninja
-    openscenegraph
     "
 subpackages="$pkgname-dev"
 _git_rev=0
