@@ -32,8 +32,8 @@ options="!check" # This project is tested manually with vsg-examples https://git
 prepare() {
     default_prepare
 
-    cp -r "${_imgui_builddir}/*" src/imgui
-    cp -r "${_implot_builddir}/*" src/implot
+    cp -r "${_imgui_builddir}"/* src/imgui
+    cp -r "${_implot_builddir}"/* src/implot
 }
 
 build() {
