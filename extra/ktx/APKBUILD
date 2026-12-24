@@ -22,7 +22,7 @@ makedepends="
     zstd-dev
     "
 subpackages="$pkgname-dev $pkgname-libs"
-_git_rev=0
+_git_rev=1
 source="$pkgname-$pkgver-r$_git_rev.tar.gz::https://github.com/qnx-ports/KTX-Software/archive/refs/tags/qnx-v$pkgver-r$_git_rev.tar.gz
     ktx_override_version.patch
     fmt.cmake
@@ -67,7 +67,7 @@ package() {
 }
 
 sha512sums="
-e8b108b076f29cf4da4533ae04e015f5438e39db75f2a434fadbf328762948da361ac8566b165bcc23d70099de7ea1e3c9b6b9957138ef4fe4aa29835f535fac  ktx-4.3.2-r0.tar.gz
+95c4631d1f49c05f73558c295997c9f16c147e2dd3e7d7c6e99bda17f207f69851b07fe8abecb7ba91bfcb67f7f9473a6190f29bd7147d6ceafbbcadb741ce11  ktx-4.3.2-r1.tar.gz
 db0b317912f24cb7472ed3642f69d850cd73507956a7a9e223cf1e994dd0b41ca26ff2bd7d6946175d908b0218af7f15409788c6de62cd61876d205aca1bac41  ktx_override_version.patch
 434d073f37a146ddd1ce3a4dbff9e39fbc9d9532212932dd8751154599e1101462e6f62e831474b6b07ecce230506ee144f8c568bd69b35be670fa73fd3e7a9d  fmt.cmake
 "
